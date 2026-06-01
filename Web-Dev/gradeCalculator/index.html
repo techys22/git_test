@@ -1,0 +1,103 @@
+<!-- grade-calculator.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grade Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background: #5568d3; }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📊 Grade Calculator</h2>
+        <input type="text" id="name" placeholder="Student Name">
+        <input type="number" id="math" placeholder="Math marks (0-100)">
+        <input type="number" id="science" placeholder="Science marks (0-100)">
+        <input type="number" id="english" placeholder="English marks (0-100)">
+        <button onclick="calculate()">Calculate Grade</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            // Get values
+            const student = {
+                name: document.getElementById('name').value,
+                math: parseFloat(document.getElementById('math').value),
+                science: parseFloat(document.getElementById('science').value),
+                english: parseFloat(document.getElementById('english').value),
+            };
+
+            // Validate
+            if (!student.name) {
+                alert('Please enter student name!');
+                return;
+            }
+
+            // Calculate
+            student.average = (student.math + student.science + student.english) / 3;
+            student.grade = getGrade(student.average);
+            student.status = student.average >= 40 ? 'PASS ✅' : 'FAIL ❌';
+
+            // Display result
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            result.style.background = student.average >= 40 ? '#d4edda' : '#f8d7da';
+            result.innerHTML = `
+                <h3>Results for ${student.name}</h3>
+                <p>Math: ${student.math} | Science: ${student.science} | English: ${student.english}</p>
+                <p>Average: ${student.average.toFixed(2)}%</p>
+                <p>Grade: <strong>${student.grade}</strong></p>
+                <p>Status: <strong>${student.status}</strong></p>
+            `;
+        }
+
+        function getGrade(avg) {
+            if (avg >= 90) return 'A+';
+            if (avg >= 80) return 'A';
+            if (avg >= 70) return 'B';
+            if (avg >= 60) return 'C';
+            if (avg >= 50) return 'D';
+            return 'F';
+        }
+    </script>
+</body>
+</html>
