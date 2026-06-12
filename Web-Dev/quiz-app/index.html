@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <div id="start-screen">
+            <div class="start-icon">🧠</div>
+            <h1>DSA Quiz</h1>
+            <p>Test your Data Structures knowledge!</p>
+            <div class="quiz-info">
+                <span>📝 10 Questions</span>
+                <span>⏱️ 30s each</span>
+            </div>
+            <button id="start-btn">Start Quiz!</button>
+        </div>
+
+        <div id="quiz-screen" style="display:none">
+            <div class="quiz-header">
+                <span id="question-num">Q1/10</span>
+                <span id="score-display">Score: 0</span>
+                <div id="timer-box"><span id="timer">30</span>s</div>
+            </div>
+            <div class="progress-bar">
+                <div id="progress" style="width:0%"></div>
+            </div>
+            <div class="question-box">
+                <h2 id="question-text"></h2>
+            </div>
+            <div id="options-container"></div>
+        </div>
+
+        <div id="result-screen" style="display:none">
+            <h1>Quiz Complete! 🎉</h1>
+            <div class="result-circle">
+                <span id="final-score"></span>
+            </div>
+            <p id="percentage"></p>
+            <p id="result-message"></p>
+            <div class="result-stats">
+                <div class="stat"><span id="correct-count">0</span><label>Correct ✅</label></div>
+                <div class="stat"><span id="wrong-count">0</span><label>Wrong ❌</label></div>
+                <div class="stat"><span id="skipped-count">0</span><label>Skipped ⏱️</label></div>
+            </div>
+            <button id="restart-btn">Try Again 🔄</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
